@@ -1,0 +1,205 @@
+### - testes da API - o REST Client
+
+### - Teste se o servidor está funcionando
+GET http://localhost:3000/
+Content-Type: application/json
+
+#####################################################################
+### PASSO 0: CARGA AUTOMÁTICA VIA API (DUMMYJSON)
+
+### Importar usuários da API externa
+GET http://localhost:3000/carga/usuarios
+Content-Type: application/json
+
+### Importar produtos da API externa
+GET http://localhost:3000/carga/produtos
+Content-Type: application/json
+
+#####################################################################
+### PASSO 1: CARGA INICIAL DE PRODUTOS POR CATEGORIAS DISTINTAS
+
+POST http://localhost:3000/produtos/carga-lote
+Content-Type: application/json
+
+[
+    {
+        "title": "Mascara Lash Princess",
+        "category": "Beleza",
+        "price": 50.00,
+        "stock": 5
+    },
+    {
+        "title": "Tênis de Corrida Pegasus",
+        "category": "Calçados",
+        "price": 700.00,
+        "stock": 25
+    },
+    {
+        "title": "Smartphone Quantum v4",
+        "category": "Eletrônicos",
+        "price": 2500.00,
+        "stock": 12
+    },
+    {
+        "title": "Cadeira Ergonômica Pro",
+        "category": "Escritório",
+        "price": 1200.00,
+        "stock": 8
+    },
+    {
+        "title": "Cafeteira Express",
+        "category": "Eletrodomésticos",
+        "price": 450.00,
+        "stock": 15
+    },
+    {
+        "title": "Livro de Estrutura de Dados",
+        "category": "Livros",
+        "price": 120.00,
+        "stock": 40
+    }
+]
+
+#####################################################################
+### PASSO EXTRA 
+### Criar usuário para evitar erro no idUsuario
+
+POST http://localhost:3000/usuarios
+Content-Type: application/json
+
+{
+    "nome": "Teste",
+    "sobrenome": "Usuario",
+    "idade": 20,
+    "email": "teste@email.com"
+}
+
+#####################################################################
+### PASSO 2: MOVIMENTAÇÕES DE ESTOQUE
+
+### Movimentação 1
+POST http://localhost:3000/compra
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 3,
+    "tipoMovimento": "SAIDA",
+    "quantidadeMovimentada": 3,
+    "descontoAplicado": 0.00,
+    "formaPagamento": "CREDITO",
+    "statusCompra": "PAGA",
+    "dataCompra": "2026-07-06"
+}
+
+### Movimentação 2
+POST http://localhost:3000/compra
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 2,
+    "tipoMovimento": "SAIDA",
+    "quantidadeMovimentada": 5,
+    "descontoAplicado": 0.00,
+    "formaPagamento": "DEBITO",
+    "statusCompra": "PAGA",
+    "dataCompra": "2026-07-06"
+}
+
+### Movimentação 3
+POST http://localhost:3000/compra
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 4,
+    "tipoMovimento": "SAIDA",
+    "quantidadeMovimentada": 2,
+    "descontoAplicado": 0.00,
+    "formaPagamento": "DINHEIRO",
+    "statusCompra": "PAGA",
+    "dataCompra": "2026-07-06"
+}
+
+### Movimentação 4
+POST http://localhost:3000/compra
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 5,
+    "tipoMovimento": "SAIDA",
+    "quantidadeMovimentada": 4,
+    "descontoAplicado": 0.00,
+    "formaPagamento": "DINHEIRO",
+    "statusCompra": "PAGA",
+    "dataCompra": "2026-07-06"
+}
+
+### Movimentação 5
+POST http://localhost:3000/compra
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 6,
+    "tipoMovimento": "SAIDA",
+    "quantidadeMovimentada": 10,
+    "descontoAplicado": 0.00,
+    "formaPagamento": "CREDITO",
+    "statusCompra": "PAGA",
+    "dataCompra": "2026-07-06"
+}
+
+### Movimentação 6 
+POST http://localhost:3000/compra
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 1,
+    "tipoMovimento": "SAIDA",
+    "quantidadeMovimentada": 4,
+    "descontoAplicado": 0.00,
+    "formaPagamento": "DEBITO",
+    "statusCompra": "PAGA",
+    "dataCompra": "2026-07-06"
+}
+
+### Movimentação 7 (ERRO DE ESTOQUE)
+POST http://localhost:3000/compra
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idProduto": 4,
+    "tipoMovimento": "SAIDA",
+    "quantidadeMovimentada": 50,
+    "descontoAplicado": 0.00,
+    "formaPagamento": "CREDITO",
+    "statusCompra": "PENDENTE",
+    "dataCompra": "2026-07-06"
+}
+
+#####################################################################
+### PASSO 3: RELATÓRIOS 
+
+### Volume por categoria
+GET http://localhost:3000/volumeCompras
+Content-Type: application/json
+
+### Produtos críticos
+GET http://localhost:3000/produtosCriticos
+Content-Type: application/json
+
+#####################################################################
+### TESTE EXTRA: VERIFICAR DADOS SALVOS NO BANCO
+
+### Listar usuários
+GET http://localhost:3000/usuarios
+Content-Type: application/json
+
+### Listar produtos
+GET http://localhost:3000/produtos
+Content-Type: application/json

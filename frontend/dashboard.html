@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ERRO: caminhos usam "../../", subindo dois níveis, mas este arquivo (dashboard.html)
+         está na raiz de "frontend/", não em "frontend/html/produtos/". O correto seria "./css/..."
+         e "./js/produtos/dashboard.js". Como está, o CSS e o JS não carregam (404). -->
+    <link rel="stylesheet" href="./css/principal.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <script src="./js/produtos/dashboard.js" defer></script>
+    <title>Dashboard de Produtos</title>
+</head>
+
+<body>
+    <main>
+        <nav class="navbar">
+            <!-- ERRO: os links abaixo (cad.html, list.html, atu.html, etc.) assumem que este arquivo
+                 está dentro de "frontend/html/produtos/", mas ele está na raiz de "frontend/".
+                 O correto seria prefixar cada link com "./html/produtos/" (ex: "./html/produtos/cad.html"),
+                 e o link "Início" deveria ser "./index.html" em vez de "../../index.html". -->
+            <ul>
+                <li><a href="./index.html">Início</a></li>
+                <li><a href="./html/produtos/cad.html">Cadastrar produtos</a></li>
+                <li><a href="./html/produtos/cad_carga_lote.html">Cadastrar lote</a></li>
+                <li><a href="./html/produtos/consult.html">Consultar produtos</a></li>
+                <li><a href="./html/produtos/list.html">Listar produtos</a></li>
+                <li><a href="./html/produtos/atu.html">Atualizar produtos</a></li>
+                <li><a href="./html/produtos/apag.html">Excluir produtos</a></li>
+                <li><a href="./dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+
+        <header>
+            <h1>Dashboard de Produtos</h1>
+            <p>Confira os produtos no estoque</p>
+        </header>
+
+        <section id="container_produtos">
+            <!-- Os produtos serão inseridos aqui pelo JavaScript -->
+        </section>
+    </main>
+    <footer>
+        <p>&copy;---</p>
+        <p>Desenvolvido por <strong>Gabriela Rankel</strong> | Email de contato:
+            <strong>gabriela_rankel@estudante.sesisenai.org.br</strong></p>
+    </footer>
+</body>
+
+</html>

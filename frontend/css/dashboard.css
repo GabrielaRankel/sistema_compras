@@ -1,0 +1,110 @@
+/* =========================================================
+   Dashboard — mesmo estilo minimal/monocromático do principal.css
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #ededed;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ededed;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+header p {
+    color: #8a8a8a;
+    font-size: 14px;
+}
+
+/* Área dos produtos */
+#container_produtos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* Card do Produto */
+.card {
+    width: 220px;
+    background-color: #111111;
+    padding: 18px 14px;
+    border-radius: 6px;
+    border: 1px solid #262626;
+    text-align: center;
+    transition: border-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    border-color: #3a3a3a;
+}
+
+/* Container de imagem */
+.card-img-container {
+    width: 100%;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    background-color: #0a0a0a;
+    border-radius: 4px;
+    border: 1px solid #1c1c1c;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(15%);
+}
+
+/* Título e textos das informações */
+.card h3 {
+    margin: 6px 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ededed;
+    line-height: 1.3;
+}
+
+.card .categoria {
+    color: #8a8a8a;
+    font-size: 11px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.card .preco {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ededed;
+    margin: 4px 0;
+}
+
+.card .estoque {
+    font-size: 12px;
+    font-weight: 400;
+    color: #5c5c5c;
+}

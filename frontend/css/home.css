@@ -1,0 +1,157 @@
+/* =========================================================
+   Estilo exclusivo da página inicial (index.html)
+   Layout tipo "índice/diretório", em escala maior — feito
+   para tela de computador, com bastante espaço e tipografia grande.
+   ========================================================= */
+
+.home-hero {
+    padding: 70px 6px 46px;
+    border-bottom: 1px solid var(--border, #262626);
+    margin-bottom: 10px;
+}
+
+.home-eyebrow {
+    display: inline-block;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted, #8a8a8a);
+    border: 1px solid var(--border, #262626);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+}
+
+.home-hero h1 {
+    font-size: 60px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin-bottom: 20px;
+    max-width: 900px;
+}
+
+.home-hero p {
+    color: var(--text-muted, #8a8a8a);
+    font-size: 18px;
+    max-width: 680px;
+    line-height: 1.6;
+}
+
+.home-hero p + p {
+    margin-top: 8px;
+}
+
+/* Lista/índice dos módulos */
+.home-menu {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.home-menu-item {
+    border-bottom: 1px solid var(--border, #262626);
+}
+
+.home-menu-item:first-child {
+    border-top: 1px solid var(--border, #262626);
+}
+
+.home-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 36px 10px;
+    text-decoration: none;
+    color: var(--text, #ededed);
+    transition: background-color 0.15s ease, padding-left 0.15s ease;
+}
+
+.home-menu-link:hover {
+    background-color: var(--surface-hover, #161616);
+    padding-left: 22px;
+}
+
+.home-menu-index {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    color: var(--text-faint, #5c5c5c);
+    width: 46px;
+    flex-shrink: 0;
+}
+
+.home-menu-body {
+    flex: 1;
+}
+
+.home-menu-body h3 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.home-menu-body p {
+    font-size: 16px;
+    color: var(--text-muted, #8a8a8a);
+    line-height: 1.5;
+    max-width: 640px;
+}
+
+.home-menu-arrow {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 26px;
+    color: var(--text-faint, #5c5c5c);
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.home-menu-link:hover .home-menu-arrow {
+    transform: translateX(8px);
+    color: var(--text, #ededed);
+}
+
+/* A página inicial usa uma largura maior que as outras telas do sistema,
+   já que o layout foi pensado para uso em computador. */
+body:has(.home-hero) main {
+    max-width: 1400px;
+    padding: 46px 56px;
+}
+
+@media (max-width: 900px) {
+    .home-hero h1 {
+        font-size: 40px;
+    }
+
+    .home-menu-link {
+        gap: 20px;
+        padding: 24px 6px;
+    }
+
+    .home-menu-body h3 {
+        font-size: 20px;
+    }
+
+    body:has(.home-hero) main {
+        padding: 30px 24px;
+    }
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+}
+nav li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+nav a {
+    text-align: center;
+}
